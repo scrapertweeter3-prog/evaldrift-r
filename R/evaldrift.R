@@ -14,11 +14,16 @@ eval_drift <- function(a, b,
     vapply(seq_len(length(w) - k + 1),
            function(i) paste(w[i:(i + k - 1)], collapse = " "), "")
   }
-  tri <- function(x) substring(x, seq_len(nchar(x) - 2), seq_len(nchar(x) - 2) + 2)
+  tri <- function(x) {
+    if (nchar(x) < 3L) return(character(0))
+    starts <- seq_len(nchar(x) - 2L)
+    substring(x, starts, starts + 2L)
+  }
   j_shingle <- jac(shingles(wa, n), shingles(wb, n))
   j_tri <- jac(tri(a), tri(b))
   lev_sim <- function(x, y) {
     nx <- nchar(x); ny <- nchar(y)
+    if (nx == 0L || ny == 0L) return(as.numeric(nx == ny))
     d <- matrix(0, nx + 1, ny + 1)
     d[, 1] <- 0:nx; d[1, ] <- 0:ny
     for (i in 2:(nx + 1)) for (j in 2:(ny + 1))
