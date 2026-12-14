@@ -7,7 +7,7 @@ eval_drift(a, b, weights = c(shingle = 0.40, trigram = 0.35, lev = 0.25), n = 3)
 \arguments{
 \item{a}{First text (e.g. the original answer).}
 \item{b}{Second text (e.g. the rewritten answer).}
-\item{weights}{Blend weights for shingle, trigram, Levenshtein.}
+\item{weights}{Finite non-negative numeric weights named shingle, trigram and lev, summing to one.}
 \item{n}{Word-shingle size.}
 }
 \value{A list: shingle_jaccard, trigram_jaccard, levenshtein_sim, drift.}
