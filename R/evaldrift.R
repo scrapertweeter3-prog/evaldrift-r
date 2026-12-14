@@ -2,6 +2,14 @@ eval_drift <- function(a, b,
                        weights = c(shingle = 0.40, trigram = 0.35, lev = 0.25),
                        n = 3) {
   stopifnot(is.character(a), is.character(b), length(a) == 1, length(b) == 1)
+  components <- c("shingle", "trigram", "lev")
+  if (!is.numeric(weights) || !is.null(dim(weights)) ||
+      length(weights) != length(components) || !setequal(names(weights), components) ||
+      any(!is.finite(weights)) || any(weights < 0) ||
+      abs(sum(weights) - 1) > 1e-12) {
+    stop("weights must be named shingle, trigram and lev, finite, non-negative and sum to 1")
+  }
+  weights <- weights / sum(weights)
   words <- function(x) tolower(strsplit(x, "\\W+")[[1]])
   wa <- words(a); wb <- words(b)
   jac <- function(p, q) {
