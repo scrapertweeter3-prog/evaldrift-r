@@ -11,8 +11,8 @@ The eval-methodology context comes from [PastAGI](https://pastagi.com).
 ```r
 eval_drift("The model refuses the request.",
            "The model declines to answer the request.")
-# $shingle_jaccard 0.4  $trigram_jaccard 0.5455  $levenshtein_sim 0.6364
-# $drift 0.4709
+# $shingle_jaccard 0  $trigram_jaccard 0.625  $levenshtein_sim 0.6341
+# $drift 0.6227
 ```
 
 ## Install
